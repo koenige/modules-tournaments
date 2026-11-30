@@ -68,5 +68,10 @@ function mod_tournaments_liveboards($params, $settings, $data) {
 
 	wrap_package_activate('chess');
 	wrap_include('zzbrick_request/pgnviewer', 'chess');
-	return mod_chess_pgnviewer($links);
+	$page = mod_chess_pgnviewer($links);
+	if (!$page) return false;
+	$page['title'] = $data['event'].' '.$data['year'].', Livepartien';
+	$page['dont_show_h1'] = true;
+	$page['text'] = wrap_template('liveboards', $data).$page['text'];
+	return $page;
 }
