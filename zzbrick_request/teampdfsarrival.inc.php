@@ -8,7 +8,7 @@
  * https://www.zugzwang.org/modules/tournaments
  *
  * @author Gustaf Mossakowski <gustaf@koenige.org>
- * @copyright Copyright © 2013-2014, 2017-2025 Gustaf Mossakowski
+ * @copyright Copyright © 2013-2014, 2017-2026 Gustaf Mossakowski
  * @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
  */
 
@@ -138,6 +138,7 @@ durch die Turnierleitung bekanntgegeben.\n"
 		$pdf->Ln();
 		$pdf->setFont('DejaVu', '', 10);
 		foreach ($team['spieler'] as $line) {
+			if (!empty($line['spielberechtigt']) AND $line['spielberechtigt'] === 'nein') continue;
 			if (empty($line['geschlecht'])) $line['geschlecht'] = '';
 			if (empty($line['t_dwz'])) $line['t_dwz'] = '';
 			if (empty($line['geburtsjahr'])) $line['geburtsjahr'] = '';

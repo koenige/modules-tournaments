@@ -129,6 +129,7 @@ function mod_tournaments_teampdfs_pdf($event, $return = 'send') {
 		$pdf->Ln();
 		$pdf->setFont('DejaVu', '', $settings['font_size']);
 		foreach ($team['spieler'] as $line) {
+			if (!empty($line['spielberechtigt']) AND $line['spielberechtigt'] === 'nein') continue;
 			if (empty($line['rang_no'])) $line['rang_no'] = '';
 			if (empty($line['geschlecht'])) $line['geschlecht'] = '';
 			if (empty($line['t_dwz'])) $line['t_dwz'] = '';
