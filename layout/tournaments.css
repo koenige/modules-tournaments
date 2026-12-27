@@ -6,7 +6,7 @@
  * https://www.zugzwang.org/modules/tournaments
  *
  * @author Gustaf Mossakowski <gustaf@koenige.org>
- * @copyright Copyright © 2016-2018, 2020-2023, 2025 Gustaf Mossakowski
+ * @copyright Copyright © 2016-2018, 2020-2023, 2025-2026 Gustaf Mossakowski
  * @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
  */
 
@@ -131,7 +131,7 @@ table.anmeldung, table.bewerbungen
 
 /* chessgames */
 /* game.template.txt */
-.brett			{ padding: 1em 1em 1em 0; width: 340px; float: left;
+.brett			{ padding: 1em 1.5rem 1em 0; width: 360px; float: left;
 				text-align: center; }
 .brett table	{ margin: auto; }
 .brett img		{ padding: 0; margin: 0; vertical-align: bottom; }
@@ -139,14 +139,15 @@ table.anmeldung, table.bewerbungen
 				{ border: 1px solid black; }
 .zuege			{ margin-top: 1.5em; }
 .PgnMoveText	{ max-width: 60em; }
+.PgnMoveText strong.curmove
+				{ background: #F3F315; }
 .partieanmerkung
 				{ font-size: 90%; font-style: italic; margin-top: 3em; 
 				max-width: 60em; }
 @media screen and (max-width: 640px) {
+	.brett			{ float: none; width: auto; padding-right: 0; }
 	.PgnMoveText	{ padding: 0 .75em; }
 }
-.brett-nav		{ font-size: 90%; border-collapse: collapse; }
-.brett-nav input	{ padding: 0 .2em; }
 
 
 /* standings, position table */

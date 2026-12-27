@@ -241,6 +241,8 @@ function mod_tournaments_games_html($event, $settings) {
 
 	$partie = array_merge($event, $partie);
 	$partie = array_merge($partie, mf_chess_pgn_to_html($pgn));
+	// Keep the stored moves, including [%clk], for the board viewer.
+	$partie['pgn'] = $pgn['moves'];
 	return mod_tournaments_games_htmlout($partie);
 }
 
@@ -270,8 +272,38 @@ function mod_tournaments_games_htmlout($partie) {
 		}
 	}
 	$page['meta'][] = ['name' => 'robots', 'content' => 'noindex, follow, noarchive'];
+	$partie = mod_tournaments_games_viewer($partie);
 	$page['text'] = wrap_template('game', $partie);
+	if (!empty($partie['viewer_head'])) $page['head'] = $partie['viewer_head'];
 	return $page;
+}
+
+/**
+ * attach the interactive chess viewer to a single-game page
+ *
+ * @param array $partie
+ * @return array
+ */
+function mod_tournaments_games_viewer($partie) {
+	if (empty($partie['pgn'])) return $partie;
+
+	$segment = '';
+	if (!empty($partie['tag'])) $segment .= $partie['tag'];
+	if (!empty($partie['runde_no'])) $segment .= $partie['runde_no'];
+	if (!empty($partie['tisch_no'])) $segment .= '-'.$partie['tisch_no'];
+	if (!empty($partie['brett_no'])) $segment .= '-'.$partie['brett_no'];
+	if ($segment !== '') {
+		$partie['pgn_url'] = '../'.$segment.'.pgn';
+		$partie['json_url'] = '../'.$segment.'.json';
+	}
+
+	wrap_package_activate('chess');
+	wrap_include('zzbrick_request/gameviewer', 'chess');
+	$viewer = mod_chess_gameviewer($partie);
+	$partie['viewer'] = $viewer['text'] ?? '';
+	$partie['viewer_head'] = $viewer['head'] ?? '';
+	$partie['refresh_seconds'] = (int) wrap_setting('chess_pgnviewer_refresh_seconds');
+	return $partie;
 }
 
 /**

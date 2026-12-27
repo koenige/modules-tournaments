@@ -11,90 +11,12 @@
 %%% if partie_id %%%
 <div id="partie_%%% item partie_id %%%">
 %%% endif %%%
-<script>
-var baseurl = '%%% setting behaviour_path %%%/ltpgnviewer/';
-var imgoffset = 1; // number of img src in HTML code before board
-</script>
-%%% script ltpgnviewer/ltpgnviewer.js %%%
 
 <h1>Partie: %%% item weiss %%%–%%% item schwarz %%% %%% item live " (Live)" %%%
 <br><a href="../../">%%% item event %%% %%% item duration format=date %%%</a> %%% item place "<em>in %s</em>" %%%</h1>
 
 <div class="brett">
-
-<form name=BoardForm>
-%%% unless vertauschte_farben %%%
-<p><span class="schwarz"></span> %%% item schwarz %%% %%% item BlackClock " (Zeit: <span class='BlackClock'>%s</span>) " %%%</p>
-%%% else %%%
-<p><span class="schwarz"></span> %%% item weiss %%% %%% item WhiteClock " (Zeit: <span class='BlackClock'>%s</span>) " %%%</p>
-%%% endif %%%
-<table class="position"><tr>
-<td><img src="%%% setting behaviour_path %%%/ltpgnviewer/brw.gif" onMouseDown="BoardClick(0)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bnb.gif" onMouseDown="BoardClick(1)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bbw.gif" onMouseDown="BoardClick(2)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bqb.gif" onMouseDown="BoardClick(3)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bkw.gif" onMouseDown="BoardClick(4)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bbb.gif" onMouseDown="BoardClick(5)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bnw.gif" onMouseDown="BoardClick(6)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/brb.gif" onMouseDown="BoardClick(7)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/bpb.gif" onMouseDown="BoardClick(8)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpw.gif" onMouseDown="BoardClick(9)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpb.gif" onMouseDown="BoardClick(10)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpw.gif" onMouseDown="BoardClick(11)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpb.gif" onMouseDown="BoardClick(12)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpw.gif" onMouseDown="BoardClick(13)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpb.gif" onMouseDown="BoardClick(14)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bpw.gif" onMouseDown="BoardClick(15)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(16)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(17)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(18)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(19)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(20)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(21)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(22)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(23)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(24)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(25)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(26)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bqw.gif" onMouseDown="BoardClick(27)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/bkb.gif" onMouseDown="BoardClick(28)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(29)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(30)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(31)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(32)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(33)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(34)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wqb.gif" onMouseDown="BoardClick(35)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wkw.gif" onMouseDown="BoardClick(36)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(37)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(38)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(39)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(40)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(41)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(42)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(43)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(44)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(45)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/b.gif" onMouseDown="BoardClick(46)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/w.gif" onMouseDown="BoardClick(47)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/wpw.gif" onMouseDown="BoardClick(48)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpb.gif" onMouseDown="BoardClick(49)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpw.gif" onMouseDown="BoardClick(50)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpb.gif" onMouseDown="BoardClick(51)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpw.gif" onMouseDown="BoardClick(52)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpb.gif" onMouseDown="BoardClick(53)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpw.gif" onMouseDown="BoardClick(54)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wpb.gif" onMouseDown="BoardClick(55)"><br>
-<img src="%%% setting behaviour_path %%%/ltpgnviewer/wrb.gif" onMouseDown="BoardClick(56)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wnw.gif" onMouseDown="BoardClick(57)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wbb.gif" onMouseDown="BoardClick(58)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wqw.gif" onMouseDown="BoardClick(59)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wkb.gif" onMouseDown="BoardClick(60)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wbw.gif" onMouseDown="BoardClick(61)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wnb.gif" onMouseDown="BoardClick(62)"><img src="%%% setting behaviour_path %%%/ltpgnviewer/wrw.gif" onMouseDown="BoardClick(63)"></td>
-</tr></table>
-%%% unless vertauschte_farben %%%
-<p><span class="weiss"></span> %%% item weiss %%% %%% item WhiteClock " (Zeit: <span class='WhiteClock'>%s</span>) " %%%</p>
-%%% else %%%
-<p><span class="weiss"></span> %%% item schwarz %%% %%% item BlackClock " (Zeit: <span class='WhiteClock'>%s</span>) " %%%</p>
-%%% endif %%%
-
-<table class="brett-nav"><TR>
-<td><input type=button value="I&lt;" width=20 style="width:25"  onClick="javascript:Init('')" title="Zum Anfang der Partie"></td>
-<td><input type=button value="&lt;&lt;" width=20 style="width:25"  onClick="javascript:MoveBack(10)" title="10 Züge zurück"></td>
-<td><input type=button value="&lt;" width=20 style="width:25"  onClick="javascript:MoveBack(1)" title="Letzter Zug"></td>
-<td><input type=button value="&gt;" width=20 style="width:25"  onClick="javascript:MoveForward(1)" title="Nächster Zug"></td>
-<td><input type=button value="&gt;&gt;" width=20 style="width:25" onClick="javascript:MoveForward(10)" title="10 Züge vorwärts"></td>
-<td><input type=button value="&gt;I" width=20 style="width:25" onClick="javascript:MoveForward(1000)" title="Zum Ende der Partie"></td>
-<td><input type=button value="play" width=35 style="width:40" name="AutoPlay" onClick="javascript:SwitchAutoPlay()" title="Partie automatisch abspielen"></td>
-<td><select name="Delay" onChange="SetDelay(this.options[selectedIndex].value)" SIZE=1>
-<option value=1000>schnell
-<option value=2000>mittel
-<option value=3000>langsam
-</select>
-</td></tr></table>
-<br>
-Stellung nach: <input type=text name="Position" value="" size=16>
-%%% comment
-<!--
-<br><br>
-<NOBR>
-<input type=checkbox name="Rotated" value=1 onClick="javascript:RotateBoard(this.checked)">rotate board
-<input type=checkbox name="Recording" value=1 onClick="javascript:AllowRecording(this.checked)">allow recording
-</NOBR>
-
-<br><br>
-<NOBR>
-SAN letters: <input type=text name="SAN" value="KQRBNP" size=7>
-<input type=button value=" Apply " onClick="javascript:ApplySAN(document.BoardForm.SAN.value)">
-</NOBR>
-</td>
-<td>
-<textarea name="PgnMoveText" rows=27 cols=14 wrap=virtual></textarea>
--->
-<!--
-<br>
-<table noborder width=420>
-<tr><td width=100% align=left>FEN:
-<input type=text name="FEN" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" size=31>
-<input type=button value=" Apply " onClick="javascript:ApplyFEN(document.BoardForm.FEN.value)">
-<input type=button value=" Get " onClick="javascript:GetFEN()">
-</td></tr></table>
-<br>
-<table noborder width=420>
-<tr><td width=100% align=left>
-<input type=button value="Setup Board" name="SetupBoard" onClick="javascript:SwitchSetupBoard()">
-<input type=radio checked value="copy" name="BoardSetupMode" onClick="javascript:SetBoardSetupMode('copy')">copy
-<input type=radio value="move" name="BoardSetupMode" onClick="javascript:SetBoardSetupMode('move')">move
-<input type=radio value="delete" name="BoardSetupMode" onClick="javascript:SetBoardSetupMode('delete')">delete
-</td></tr></table>
---> %%%
-</FORM>
+%%% item viewer %%%
 </div>
 
 <div class="zuege">
@@ -178,60 +100,16 @@ SAN letters: <input type=text name="SAN" value="KQRBNP" size=7>
 %%% if live %%%
 %%% if finished %%%
 %%% else %%%
-<p class="partieanmerkung">Die aktuellen Züge werden ca. alle 15 sec neu
+<p class="partieanmerkung">Die aktuellen Züge werden ca. alle %%% item refresh_seconds %%% Sekunden neu
  übertragen%%% if setting tournaments_live_pgn_delay_mins %%%, allerdings mit einem
  Zeitversatz von %%% setting tournaments_live_pgn_delay_mins %%% Minuten%%% endif %%%.
 Stand: <span class="LastUpdate">%%% item last_update %%%</span> Uhr.</p>
 %%% endif %%%
 %%% endif %%%
-<script>
-	SetPgnMoveText('%%% item pgn %%%');
-	Init('');
-	MoveForward(%%% item move %%%);
-</script>
 %%% else %%%
 <p>Partie nicht gefunden.</p>
 %%% endif %%%
 </div>
-<script>
-%%% if partie_id %%%
-var partie_id = %%% item partie_id %%%; 
-%%% endif %%%
-
-function Navigate (myevent) {
-	if (!myevent)
-		var myevent = window.event;
-	if (myevent.which) {
-		var Code = myevent.which;
-	} else if (myevent.keyCode) {
-		var Code = myevent.keyCode;
-	}
-	if (myevent.altKey) return;
-	// only allow <- -> navigation if body has focus
-	if (document.activeElement.nodeName !== "BODY") return;
-	if ((Code == 37)) {
-		MoveBack(1);
-	} else if ((Code == 39)) {
-		MoveForward(1);
-  	}
-}
-
-document.onkeyup = Navigate;
-
-</script>
-%%% if live %%%
-%%% script tournaments/livegame.js %%%
-<script>
-
-var gamedata;
-var lastmove;
-var live = true;
-
-if (live == true){
-  setInterval(function () {getGamedata('/%%% item identifier %%%/partien/%%% item runde_no %%%%%% item tisch_no "-%s" %%%%%% item brett_no "-%s" %%%.json')}, 30000);
-}
-</script>
-%%% endif %%%
 %%% if partie_id %%%
 </div>
 %%% endif %%%
