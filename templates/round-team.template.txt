@@ -19,6 +19,10 @@ Stand: %%% item live_date format=date %%%, %%% item live_date format=time %%% Uh
 <p>%%% item date_begin format=date_weekday_long %%% %%% item time_begin %%%%%% item time_end "–%s" %%%
 %%% if time_begin | time_end %%% Uhr%%% endif %%%</p>
 
+%%% if live_url %%%
+<p><a href="%%% item live_url %%%">Livepartien</a></p>
+%%% endif %%%
+
 </main>
 <div class="tournament">
 %%% loop paarungen %%%
@@ -43,6 +47,13 @@ Stand: %%% item live_date format=date %%%, %%% item live_date format=time %%% Uh
 	</tr>
 %%% loop end %%%
 </tbody>
+%%% if live_match %%%
+<tfoot>
+<tr>
+	<td colspan="6"><a href="%%% item live_url %%%#%%% item tisch_no %%%">Livepartien</a></td>
+</tr>
+</tfoot>
+%%% endif %%%
 </table>
 %%% loop end %%%
 </div>

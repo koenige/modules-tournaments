@@ -90,10 +90,6 @@ function mod_tournaments_round($params, $vars, $event) {
 
 	if (wrap_setting('tournaments_type_team')) {
 		$page['text'] = wrap_template('round-team', $event);
-		if (!empty($event['liveuebertragung'])) {
-			$page['head'] .= wrap_template('round-team-live-head', $event);
-			$page['text'] .= wrap_template('round-team-live');
-		}
 	} else {
 		$page['text'] = wrap_template('round-single', $event);
 	}
@@ -189,6 +185,8 @@ function mod_tournaments_round_team($event) {
 	$event['paarungen'] = wrap_db_fetch($sql, 'paarung_id');
 	if (!$event['paarungen']) return [];
 
+	$event['live_url'] = mod_tournaments_round_live_url($event);
+
 	$lineup = mf_tournaments_team_lineup($event);
 	if (!$lineup) {
 		$sql = wrap_sql_query('tournaments_games');
@@ -200,14 +198,15 @@ function mod_tournaments_round_team($event) {
 
 	foreach ($partien as $paarung_id => $bretter) {
 		foreach ($bretter as $partie_id => $brett) {
-			if ($event['livebretter'] AND $event['live']) {
+			if ($event['live_url']) {
 				// Liveübertragung, nur für aktuelle Runde
-				$bretter[$partie_id]['live'] = mf_tournaments_live_round(
+				$bretter[$partie_id]['live'] = mf_tournaments_live_board(
 					$event['livebretter'], $brett['brett_no'],
 					$event['paarungen'][$paarung_id]['tisch_no']
 				);
 				if ($bretter[$partie_id]['live']) {
-					$event['liveuebertragung'] = true;
+					$event['paarungen'][$paarung_id]['live_match'] = true;
+					$event['paarungen'][$paarung_id]['live_url'] = $event['live_url'];
 				}
 			}
 			$bretter[$partie_id]['runde_no'] = $event['runde_no'];
@@ -217,4 +216,22 @@ function mod_tournaments_round_team($event) {
 	}
 
 	return $event;
+}
+
+/**
+ * live boards URL if this round's live games are running
+ *
+ * @param array $event
+ * @return string
+ */
+function mod_tournaments_round_live_url($event) {
+	if (empty($event['livebretter'])) return '';
+	if (empty($event['live'])) return '';
+	if (empty($event['identifier'])) return '';
+	$live_round = mf_tournaments_live_round($event['event_id']);
+	if (!$live_round) return '';
+	if ($live_round != $event['runde_no']) return '';
+	$url = wrap_path('tournaments_liveboards', $event['identifier']);
+	if (!$url) return '';
+	return $url;
 }
