@@ -347,6 +347,7 @@ function mod_tournaments_pgn_file_game_single($event, $round_no, $board_no, $set
 	$games = mf_tournaments_pgn_db($event['event_id'], $round_no, $board_no);
 	if (!$games) return false;
 	$settings['send_as'] .= ' Runde '.$round_no.' Brett '.$board_no;
+	mod_tournaments_pgn_live_cache($games);
 	return mod_tournaments_pgn_file($games, $settings);
 }
 
@@ -366,7 +367,26 @@ function mod_tournaments_pgn_file_game_team($event, $round_no, $table_no, $board
 	$games = mf_tournaments_pgn_db($event['event_id'], $round_no, $board_no, $table_no);
 	if (!$games) return false;
 	$settings['send_as'] .= ' Runde '.$round_no.' Tisch '.$table_no.' Brett '.$board_no;
+	mod_tournaments_pgn_live_cache($games);
 	return mod_tournaments_pgn_file($games, $settings);
+}
+
+/**
+ * unfinished games must not be cached like finished PGN downloads
+ *
+ * @param array $games
+ * @return void
+ */
+function mod_tournaments_pgn_live_cache($games) {
+	foreach ($games as $game) {
+		if (($game['Result'] ?? '') !== '*') continue;
+		wrap_setting('cache', false);
+		wrap_cache_header(sprintf(
+			'Cache-Control: max-age=%d',
+			wrap_setting('tournaments_live_cache_control_age')
+		));
+		return;
+	}
 }
 
 /**
