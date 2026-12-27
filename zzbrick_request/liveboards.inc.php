@@ -109,8 +109,10 @@ function mod_tournaments_liveboards_nav($data, $tournaments) {
 	if (empty($data['event_id'])) return [];
 
 	if (!empty($data['main_event_id'])) {
-		$series_identifier = $data['main_event_path'] ?? '';
-		$series_title = $data['main_series'] ?? '';
+		$series = mod_tournaments_liveboards_main_event($data['main_event_id']);
+		if (!$series) return [];
+		$series_identifier = $series['identifier'];
+		$series_title = !empty($series['series_short']) ? $series['series_short'] : $series['event'];
 		$tournaments = mod_tournaments_liveboards_tournaments($data['main_event_id']);
 	} else {
 		$series_identifier = $data['identifier'] ?? '';
@@ -165,4 +167,23 @@ function mod_tournaments_liveboards_tournaments($event_id) {
 	$tournaments = wrap_db_fetch($sql, 'event_id');
 	if (!$tournaments) return [];
 	return $tournaments;
+}
+
+/**
+ * parent event of a tournament in a series
+ *
+ * @param int $event_id
+ * @return array
+ */
+function mod_tournaments_liveboards_main_event($event_id) {
+	$sql = 'SELECT events.event_id, events.identifier, events.event
+			, series.category_short AS series_short
+		FROM events
+		LEFT JOIN categories series
+			ON events.series_category_id = series.category_id
+		WHERE events.event_id = %d';
+	$sql = sprintf($sql, $event_id);
+	$event = wrap_db_fetch($sql);
+	if (!$event) return [];
+	return $event;
 }
