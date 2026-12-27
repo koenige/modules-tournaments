@@ -92,6 +92,7 @@
 %%% item kommentar format=markdown %%%
 
 <p><a href="../%%% item tag "%s" %%%%%% item runde_no %%%%%% item tisch_no "-%s" %%%%%% item brett_no "-%s" %%%.pgn">Download PGN-Datei</a>
+| <a href="../%%% item tag "%s" %%%%%% item runde_no %%%%%% item tisch_no "-%s" %%%%%% item brett_no "-%s" %%%-utf8.pgn">Download PGN-Datei (UTF-8)</a>
 %%% if url %%%
 | <a href="%%% item url %%%">Partie online</a>
 %%% endif %%%
