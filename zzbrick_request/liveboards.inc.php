@@ -57,13 +57,16 @@ function mod_tournaments_liveboards($params, $settings, $data) {
 	if (!$tournaments) mf_tournaments_live_over();
 
 	$links = [];
+	$live_round = false;
 	foreach ($tournaments as $event_id => $tournament) {
 		// without a live round, live.pgn would contain all games
 		if (!mf_tournaments_live_round($event_id)) continue;
+		$live_round = true;
 		$url = wrap_path('tournaments_pgns', [$tournament['identifier'], 'live'], ['check_rights' => false]);
 		if (!$url) continue;
 		$links[] = ['url' => $url, 'id' => $tournament['identifier']];
 	}
+	if (!$links AND !$live_round) return mod_tournaments_liveboards_not_started($data, $tournaments);
 	if (!$links) return false;
 
 	wrap_package_activate('chess');
@@ -73,5 +76,32 @@ function mod_tournaments_liveboards($params, $settings, $data) {
 	$page['title'] = $data['event'].' '.$data['year'].', Livepartien';
 	$page['dont_show_h1'] = true;
 	$page['text'] = wrap_template('liveboards', $data).$page['text'];
+	return $page;
+}
+
+/**
+ * show the live page before the first live round has started
+ *
+ * @param array $data
+ * @param array $tournaments
+ * @return array
+ */
+function mod_tournaments_liveboards_not_started($data, $tournaments) {
+	$data['not_started'] = true;
+	$sql = 'SELECT date_begin AS start_date
+			, TIME_FORMAT(time_begin, "%%H:%%i") AS start_time
+			, IF(CONCAT(date_begin, " ", IFNULL(time_begin, "00:00:00")) > NOW(), 1, NULL) AS start_future
+		FROM events
+		WHERE main_event_id IN (%s)
+		AND event_category_id = /*_ID categories event/round _*/
+		ORDER BY date_begin, time_begin
+		LIMIT 1';
+	$sql = sprintf($sql, implode(',', array_map('intval', array_keys($tournaments))));
+	$round = wrap_db_fetch($sql);
+	if ($round) $data += $round;
+
+	$page['title'] = $data['event'].' '.$data['year'].', Livepartien';
+	$page['dont_show_h1'] = true;
+	$page['text'] = wrap_template('liveboards', $data);
 	return $page;
 }

@@ -9,4 +9,7 @@
 # @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
 #
 <h1>Livepartien
-<br><a href="%%% path events_event identifier %%%">%%% item event %%% %%% item duration format=date %%%</a> %%% item place "<em>in %s</em>" %%%</h1>
+<br><a href="%%% path tournaments_tournamentdetails identifier %%%">%%% item event %%% %%% item duration format=date %%%</a> %%% item place "<em>in %s</em>" %%%</h1>
+%%% if not_started %%%
+<p class="note">%%% if start_future %%%Das Turnier beginnt am %%% item start_date format=date %%%%%% item start_time format=time " um %s Uhr" %%%. %%% else %%%Das Turnier hat noch nicht begonnen. %%% endif %%%Die Livepartien erscheinen hier, sobald die erste Runde beginnt.</p>
+%%% endif %%%
