@@ -27,19 +27,9 @@
 function mod_tournaments_liveboards($params, $settings, $data) {
 	if (count($params) !== 2) return false;
 
-	$sql = 'SELECT events.event_id, events.identifier
-			, IF((DATE_SUB(CURDATE(), INTERVAL /*_SETTING tournaments_live_games_show_for_days _*/ DAY) <= events.date_end), 1, NULL) AS current
-		FROM tournaments
-		LEFT JOIN events USING (event_id)
-		LEFT JOIN categories series
-			ON events.series_category_id = series.category_id
-		WHERE main_event_id = %d
-		AND NOT ISNULL(livebretter)
-		ORDER BY series.sequence';
-	$sql = sprintf($sql, $data['event_id']);
-	$tournaments = wrap_db_fetch($sql, 'event_id');
+	$tournaments = mod_tournaments_liveboards_tournaments($data['event_id']);
 	if (!$tournaments) {
-		$sql = 'SELECT events.event_id, events.identifier
+		$sql = 'SELECT events.event_id, events.identifier, events.event
 				, IF((DATE_SUB(CURDATE(), INTERVAL /*_SETTING tournaments_live_games_show_for_days _*/ DAY) <= events.date_end), 1, NULL) AS current
 			FROM tournaments
 			LEFT JOIN events USING (event_id)
@@ -75,6 +65,7 @@ function mod_tournaments_liveboards($params, $settings, $data) {
 	if (!$page) return false;
 	$page['title'] = $data['event'].' '.$data['year'].', Livepartien';
 	$page['dont_show_h1'] = true;
+	$data['live_nav'] = mod_tournaments_liveboards_nav($data, $tournaments);
 	$page['text'] = wrap_template('liveboards', $data).$page['text'];
 	return $page;
 }
@@ -102,6 +93,76 @@ function mod_tournaments_liveboards_not_started($data, $tournaments) {
 
 	$page['title'] = $data['event'].' '.$data['year'].', Livepartien';
 	$page['dont_show_h1'] = true;
+	$data['live_nav'] = mod_tournaments_liveboards_nav($data, $tournaments);
 	$page['text'] = wrap_template('liveboards', $data);
 	return $page;
+}
+
+/**
+ * live page links for a series and its current tournaments
+ *
+ * @param array $data
+ * @param array $tournaments
+ * @return array
+ */
+function mod_tournaments_liveboards_nav($data, $tournaments) {
+	if (empty($data['event_id'])) return [];
+
+	if (!empty($data['main_event_id'])) {
+		$series_identifier = $data['main_event_path'] ?? '';
+		$series_title = $data['main_series'] ?? '';
+		$tournaments = mod_tournaments_liveboards_tournaments($data['main_event_id']);
+	} else {
+		$series_identifier = $data['identifier'] ?? '';
+		$series_title = !empty($data['series_short']) ? $data['series_short'] : ($data['event'] ?? '');
+		$first = $tournaments ? reset($tournaments) : [];
+		if (empty($first['identifier']) OR $first['identifier'] === $series_identifier)
+			$tournaments = mod_tournaments_liveboards_tournaments($data['event_id']);
+	}
+	if (!$series_identifier OR !$series_title OR !$tournaments) return [];
+
+	$nav = [];
+	$url = wrap_path('tournaments_liveboards', $series_identifier);
+	if ($url) {
+		$nav[] = [
+			'title' => $series_title,
+			'url' => $url,
+			'current' => empty($data['main_event_id']) ? 1 : NULL,
+		];
+	}
+	foreach ($tournaments as $tournament) {
+		if (empty($tournament['identifier']) OR empty($tournament['event'])) continue;
+		if (!mf_tournaments_live_current($tournament)) continue;
+		$url = wrap_path('tournaments_liveboards', $tournament['identifier']);
+		if (!$url) continue;
+		$nav[] = [
+			'title' => $tournament['event'],
+			'url' => $url,
+			'current' => ($data['event_id'] == $tournament['event_id']) ? 1 : NULL,
+		];
+	}
+	if (count($nav) < 2) return [];
+	return $nav;
+}
+
+/**
+ * tournaments of a series that have live boards
+ *
+ * @param int $event_id
+ * @return array
+ */
+function mod_tournaments_liveboards_tournaments($event_id) {
+	$sql = 'SELECT events.event_id, events.identifier, events.event
+			, IF((DATE_SUB(CURDATE(), INTERVAL /*_SETTING tournaments_live_games_show_for_days _*/ DAY) <= events.date_end), 1, NULL) AS current
+		FROM tournaments
+		LEFT JOIN events USING (event_id)
+		LEFT JOIN categories series
+			ON events.series_category_id = series.category_id
+		WHERE main_event_id = %d
+		AND NOT ISNULL(livebretter)
+		ORDER BY series.sequence';
+	$sql = sprintf($sql, $event_id);
+	$tournaments = wrap_db_fetch($sql, 'event_id');
+	if (!$tournaments) return [];
+	return $tournaments;
 }

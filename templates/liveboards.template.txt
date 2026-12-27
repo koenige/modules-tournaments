@@ -10,6 +10,13 @@
 #
 <h1>Livepartien
 <br><a href="%%% path tournaments_tournamentdetails identifier %%%">%%% item event %%% %%% item duration format=date %%%</a> %%% item place "<em>in %s</em>" %%%</h1>
+%%% if live_nav %%%
+<ul class="quicklinks">
+%%% loop live_nav %%%
+<li>%%% if current %%%<strong>%%% item title %%%</strong>%%% else %%%<a href="%%% item url %%%">%%% item title %%%</a>%%% endif %%%</li>
+%%% loop end %%%
+</ul>
+%%% endif %%%
 %%% if not_started %%%
 <p class="note">%%% if start_future %%%Das Turnier beginnt am %%% item start_date format=date %%%%%% item start_time format=time " um %s Uhr" %%%. %%% else %%%Das Turnier hat noch nicht begonnen. %%% endif %%%Die Livepartien erscheinen hier, sobald die erste Runde beginnt.</p>
 %%% endif %%%
