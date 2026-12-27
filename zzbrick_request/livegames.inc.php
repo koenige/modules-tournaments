@@ -76,6 +76,9 @@ function mod_tournaments_livegames($params, $settings, $data) {
  * @return array
  */
 function mod_tournaments_livegames_tournament($tournament) {
+	if (empty($tournament['aktuelle_runde_no']))
+		return mod_tournaments_livegames_not_started($tournament, [$tournament['event_id']]);
+
 	$rounds = mod_tournaments_livegames_rounds([$tournament['event_id']]);
 	unset($rounds[$tournament['event_id']][$tournament['aktuelle_runde_no']]['runde_no']);
 	unset($rounds[$tournament['event_id']][$tournament['aktuelle_runde_no']]['main_event_id']);
@@ -114,7 +117,7 @@ function mod_tournaments_livegames_series($data) {
 			$data['tournaments'][$event_id] += $rounds[$event_id][$turnier['aktuelle_runde_no']];
 		}
 	}
-	if (!$has_rounds) return false;
+	if (!$has_rounds) return mod_tournaments_livegames_not_started($data, array_keys($data['tournaments']));
 	if (!$data['tournaments']) mf_tournaments_live_over();
 
 	$data['tournaments']['last_update'] = '';
@@ -129,6 +132,19 @@ function mod_tournaments_livegames_series($data) {
 	$page['title'] = 'Livepartien '.$data['main_series_long'].' '.$data['year'];
 	$page['text'] = wrap_template('livegames-series', $data['tournaments']);
 	return $page;
+}
+
+/**
+ * show the live games page before any round has games
+ *
+ * @param array $data
+ * @param array $tournament_ids
+ * @return array
+ */
+function mod_tournaments_livegames_not_started($data, $tournament_ids) {
+	wrap_include('zzbrick_request/liveboards', 'tournaments');
+	$tournaments = array_fill_keys($tournament_ids, true);
+	return mod_tournaments_liveboards_not_started($data, $tournaments);
 }
 
 function mod_tournaments_livegames_bretter($turnier) {
