@@ -17,8 +17,8 @@ Ergebnisse %%% item round_event %%%%%% item live " (Live)" %%%
 <br><a href="../../">%%% item event %%% %%% item duration format=date %%%</a> %%% item place "<em>in %s</em>" %%%</h1>
 
 %%% if live %%%
-<p>Liveergebnisse: Die Ergebnisse sind vorläufig und ohne Gewähr.<br>
-Stand: %%% item live_date format=date %%%, %%% item live_date format=time %%% Uhr</p>
+<p>Liveergebnisse: Die Ergebnisse sind vorläufig und ohne Gewähr.%%% if live_date %%%<br>
+Stand: %%% item live_date format=date %%%, %%% item live_date format=time %%% Uhr%%% endif %%%</p>
 %%% endif %%%
 
 <p>%%% item date_begin format=date_weekday_long %%% %%% item time_begin %%%%%% item time_end "–%s" %%%
