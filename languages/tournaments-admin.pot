@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- tournaments module\n"
-"POT-Creation-Date: 2026-11-24 20:23+0000\n"
+"POT-Creation-Date: 2026-12-28 07:43+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -122,38 +122,42 @@ msgid "List of all tournaments registered on platform"
 msgstr ""
 
 #: configuration/routes.cfg:60
+msgid "Live boards of a tournament or series"
+msgstr ""
+
+#: configuration/routes.cfg:66
 msgid "Enter live results during the tournament"
 msgstr ""
 
-#: configuration/routes.cfg:68
+#: configuration/routes.cfg:74
 msgid "Player photos of a tournament"
 msgstr ""
 
-#: configuration/routes.cfg:74
+#: configuration/routes.cfg:80
 msgid "Player card for single tournaments"
 msgstr ""
 
-#: configuration/routes.cfg:79
+#: configuration/routes.cfg:85
 msgid "Add and edit tournament standings"
 msgstr ""
 
-#: configuration/routes.cfg:85
+#: configuration/routes.cfg:91
 msgid "Statistics for a tournament series"
 msgstr ""
 
-#: configuration/routes.cfg:92
+#: configuration/routes.cfg:98
 msgid "Team on public website"
 msgstr ""
 
-#: configuration/routes.cfg:97
+#: configuration/routes.cfg:103
 msgid "Tournament details (dispatches to tournament, series, or team)"
 msgstr ""
 
-#: configuration/routes.cfg:103
+#: configuration/routes.cfg:109
 msgid "Download a team PDF file from the data folder"
 msgstr ""
 
-#: configuration/routes.cfg:109
+#: configuration/routes.cfg:115
 msgid "Internal application of a single team"
 msgstr ""
 

@@ -27,7 +27,8 @@
 function mod_tournaments_liveboards($params, $settings, $data) {
 	if (count($params) !== 2) return false;
 
-	$tournaments = mod_tournaments_liveboards_tournaments($data['event_id']);
+	$series_tournaments = mod_tournaments_liveboards_tournaments($data['event_id']);
+	$tournaments = $series_tournaments;
 	if (!$tournaments) {
 		$sql = 'SELECT events.event_id, events.identifier, events.event
 				, IF((DATE_SUB(CURDATE(), INTERVAL /*_SETTING tournaments_live_games_show_for_days _*/ DAY) <= events.date_end), 1, NULL) AS current
@@ -66,8 +67,37 @@ function mod_tournaments_liveboards($params, $settings, $data) {
 	$page['title'] = $data['event'].' '.$data['year'].', Livepartien';
 	$page['dont_show_h1'] = true;
 	$data['live_nav'] = mod_tournaments_liveboards_nav($data, $tournaments);
+	if (!$series_tournaments) $data += mod_tournaments_liveboards_round($data);
 	$page['text'] = wrap_template('liveboards', $data).$page['text'];
 	return $page;
+}
+
+/**
+ * current live round and start time for a single tournament
+ *
+ * @param array $data
+ * @return array
+ */
+function mod_tournaments_liveboards_round($data) {
+	if (empty($data['event_id']) OR empty($data['identifier'])) return [];
+	$runde_no = mf_tournaments_live_round($data['event_id']);
+	if (!$runde_no) return [];
+
+	$sql = 'SELECT runde_no
+			, date_begin AS round_start_date
+			, DATE_FORMAT(time_begin, "%%H:%%i") AS round_start_time
+			, DATE_FORMAT(time_end, "%%H:%%i") AS round_end_time
+		FROM events
+		WHERE main_event_id = %d
+		AND runde_no = %d
+		AND event_category_id = /*_ID categories event/round _*/';
+	$sql = sprintf($sql, $data['event_id'], $runde_no);
+	$round = wrap_db_fetch($sql);
+	if (!$round) return [];
+
+	$url = wrap_path('tournaments_tournamentdetails', $data['identifier']);
+	if ($url) $round['round_url'] = rtrim($url, '/').'/runde/'.$runde_no.'/';
+	return $round;
 }
 
 /**

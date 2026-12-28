@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- tournaments module\n"
-"POT-Creation-Date: 2026-11-24 20:18+0000\n"
+"POT-Creation-Date: 2026-12-28 07:43+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -66,7 +66,7 @@ msgstr[1] ""
 msgid "Empty the tournament"
 msgstr ""
 
-#: templates/game.template.txt:162
+#: templates/game.template.txt:84
 msgid "Comment:"
 msgstr ""
 
@@ -167,6 +167,10 @@ msgstr ""
 
 #: templates/playermessage-mail.template.txt:23
 msgid "Best regards"
+msgstr ""
+
+#: templates/round-team.template.txt:53
+msgid "Live games, table %s"
 msgstr ""
 
 #: templates/team-internal.template.txt:151
@@ -304,6 +308,22 @@ msgstr ""
 msgid "Can be left blank, will be added automatically"
 msgstr ""
 
+#: zzbrick_forms/rounds.php:150
+#: zzbrick_tables/partien.php:16
+msgid "Games"
+msgstr ""
+
+#: zzbrick_forms/rounds.php:156
+#: zzbrick_tables/paarungen.php:16
+msgid "Pairings"
+msgstr ""
+
+#: zzbrick_forms/rounds.php:164
+#: zzbrick_tables/standings.php:16
+#: zzbrick_tables/tournaments.php:183
+msgid "Standings"
+msgstr ""
+
 #: zzbrick_forms/spieler.php:96
 msgid "Nation"
 msgstr ""
@@ -324,6 +344,22 @@ msgstr ""
 
 #: zzbrick_forms/standings.php:85
 msgid "Standings round %d"
+msgstr ""
+
+#: zzbrick_forms/teams.php:18
+msgid "Spieler"
+msgstr ""
+
+#: zzbrick_forms/teams.php:25
+msgid "Betreuer"
+msgstr ""
+
+#: zzbrick_forms/teams.php:32
+msgid "Buchungen"
+msgstr ""
+
+#: zzbrick_forms/teams.php:39
+msgid "Links"
 msgstr ""
 
 #: zzbrick_forms/teams.php:57
@@ -373,6 +409,10 @@ msgstr ""
 
 #: zzbrick_forms/teams-teilnahmen.php:201
 msgid "Phone"
+msgstr ""
+
+#: zzbrick_forms/teams-teilnahmen.php:226
+msgid "Kontaktdaten"
 msgstr ""
 
 #: zzbrick_forms/tournaments.inc.php
@@ -572,10 +612,6 @@ msgstr ""
 msgid "Last update"
 msgstr ""
 
-#: zzbrick_tables/paarungen.php:16
-msgid "Pairings"
-msgstr ""
-
 #: zzbrick_tables/paarungen.php:34
 #: zzbrick_tables/partien.php:43
 #: zzbrick_tables/tournaments.php:58
@@ -602,8 +638,8 @@ msgstr ""
 msgid "Away Team"
 msgstr ""
 
-#: zzbrick_tables/partien.php:16
-msgid "Games"
+#: zzbrick_tables/paarungen.php:120
+msgid "Partien"
 msgstr ""
 
 #: zzbrick_tables/partien.php:23
@@ -750,11 +786,6 @@ msgstr ""
 #: zzbrick_tables/playermessages.php:80
 msgctxt "Processed"
 msgid "P."
-msgstr ""
-
-#: zzbrick_tables/standings.php:16
-#: zzbrick_tables/tournaments.php:183
-msgid "Standings"
 msgstr ""
 
 #: zzbrick_tables/standings.php:38

@@ -17,6 +17,11 @@
 %%% loop end %%%
 </ul>
 %%% endif %%%
+%%% if round_url %%%
+<p><a href="%%% item round_url %%%">%%% item runde_no %%%. Runde</a>%%% if round_start_date %%%, %%% item round_start_date format=date_weekday_long %%% %%% item round_start_time %%%%%% item round_end_time "–%s" %%%%%% if round_start_time | round_end_time %%% Uhr%%% endif %%%%%% endif %%%</p>
+%%% endif %%%
 %%% if not_started %%%
 <p class="note">%%% if start_future %%%Das Turnier beginnt am %%% item start_date format=date %%%%%% item start_time format=time " um %s Uhr" %%%. %%% else %%%Das Turnier hat noch nicht begonnen. %%% endif %%%Die Livepartien erscheinen hier, sobald die erste Runde beginnt.</p>
+%%% elseif setting tournaments_live_pgn_delay_mins %%%
+<p class="note">Die Partien werden mit %%% setting tournaments_live_pgn_delay_mins %%% Minuten Verzögerung übertragen!</p>
 %%% endif %%%

@@ -1377,3 +1377,7 @@ msgstr "Datum: %s %s"
 #: zzform_export/pdf-player-messages.inc.php:282
 msgid "%s Board %s (%s)"
 msgstr "%s Brett %s (%s)"
+
+#: templates/round-team.template.txt:53
+msgid "Live games, table %s"
+msgstr "Livepartien Tisch %s"

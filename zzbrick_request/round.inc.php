@@ -211,11 +211,25 @@ function mod_tournaments_round_team($event) {
 			}
 			$bretter[$partie_id]['runde_no'] = $event['runde_no'];
 			$bretter[$partie_id]['tisch_no'] = $event['paarungen'][$paarung_id]['tisch_no'];
+			$bretter[$partie_id]['live_game'] = mod_tournaments_round_live_game($brett);
 		}
 		$event['paarungen'][$paarung_id]['bretter'] = $bretter;
 	}
 
 	return $event;
+}
+
+/**
+ * unfinished game with a PGN, shown as italic live on the round page
+ *
+ * @param array $brett
+ * @return bool
+ */
+function mod_tournaments_round_live_game($brett) {
+	if (empty($brett['partie'])) return false;
+	if ($brett['heim_ergebnis'] !== null AND $brett['heim_ergebnis'] !== '') return false;
+	if ($brett['auswaerts_ergebnis'] !== null AND $brett['auswaerts_ergebnis'] !== '') return false;
+	return true;
 }
 
 /**
