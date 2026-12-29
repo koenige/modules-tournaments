@@ -118,6 +118,7 @@ function mod_tournaments_games_json($event, $settings) {
 	$partie = wrap_db_fetch($sql);
 	if (!$partie) return false;
 	if (!$partie['Live']) $partie['Live'] = false;
+	mod_tournaments_games_json_live_cache($partie);
 	wrap_include('pgn', 'tournaments');
 	$pgn = mf_tournaments_pgn_db($event['event_id'], $round_no, $brett_no);
 
@@ -155,6 +156,21 @@ function mod_tournaments_games_json($event, $settings) {
 	$page['headers']['filename'] = '';
 	$page['text'] = json_encode($partie);
 	return $page;
+}
+
+/**
+ * unfinished games must not be cached like finished JSON downloads
+ *
+ * @param array $partie
+ * @return void
+ */
+function mod_tournaments_games_json_live_cache($partie) {
+	if (empty($partie['Live'])) return;
+	wrap_setting('cache', false);
+	wrap_cache_header(sprintf(
+		'Cache-Control: max-age=%d',
+		wrap_setting('tournaments_live_cache_control_age')
+	));
 }
 
 /**
