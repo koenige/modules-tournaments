@@ -333,8 +333,10 @@ function mf_tournaments_person_identifiers($players) {
 		WHERE person_id IN (%s) AND current = "yes"';
 	$sql = sprintf($sql, implode(',', array_keys($players)));
 	$identifiers = wrap_db_fetch($sql, ['person_id', 'category', 'identifier'], 'key/value');
-	foreach ($identifiers as $person_id => $identifiers_per_person)
-		$players[$person_id] = array_merge($players[$person_id], $identifiers_per_person);
+	foreach ($identifiers as $person_id => $identifiers_per_person) {
+		foreach ($identifiers_per_person as $category => $identifier)
+			$players[$person_id][str_replace('-', '_', $category)] = $identifier;
+	}
 	return $players;
 }
 

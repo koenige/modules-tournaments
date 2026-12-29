@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- tournaments module\n"
-"POT-Creation-Date: 2026-12-28 07:43+0000\n"
+"POT-Creation-Date: 2026-12-29 08:27+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -538,7 +538,7 @@ msgstr ""
 msgid "Mark team registration upload as non-required"
 msgstr ""
 
-#: tournaments/functions.inc.php:429
+#: tournaments/functions.inc.php:431
 msgid "Unable to get federation for contact ID %d"
 msgstr ""
 
