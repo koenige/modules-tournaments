@@ -46,61 +46,8 @@ function mod_tournaments_livegames($params, $settings, $data) {
 		ORDER BY series.sequence';
 	$sql = sprintf($sql, $data['event_id']);
 	$data['tournaments'] = wrap_db_fetch($sql, 'event_id');
-	if ($data['tournaments']) return mod_tournaments_livegames_series($data);
-	
-	// Einzelnes Turnier?
-	$sql = 'SELECT event_id, livebretter
-			, (SELECT COUNT(*) FROM participations
-			WHERE participations.event_id = tournaments.event_id
-			AND usergroup_id = /*_ID usergroups spieler _*/) AS teilnehmer
-			, (SELECT MAX(runde_no) FROM partien
-			WHERE partien.event_id = tournaments.event_id) AS aktuelle_runde_no
-			, IF((DATE_SUB(CURDATE(), INTERVAL /*_SETTING tournaments_live_games_show_for_days _*/ DAY) <= events.date_end), 1, NULL) AS current
-		FROM tournaments
-		LEFT JOIN events USING (event_id)
-		WHERE tournaments.event_id = %d
-		AND NOT ISNULL(livebretter)';
-	$sql = sprintf($sql, $data['event_id']);
-	$tournament = wrap_db_fetch($sql);
-	if (!$tournament) return false;
-	if (!mf_tournaments_live_current($tournament)) mf_tournaments_live_over();
-	
-	$data += $tournament;
-	return mod_tournaments_livegames_tournament($data);
-}
+	if (!$data['tournaments']) return false;
 
-/**
- * show live chess boards for a single tournament
- *
- * @param array $tournament
- * @return array
- */
-function mod_tournaments_livegames_tournament($tournament) {
-	if (empty($tournament['aktuelle_runde_no']))
-		return mod_tournaments_livegames_not_started($tournament, [$tournament['event_id']]);
-
-	$rounds = mod_tournaments_livegames_rounds([$tournament['event_id']]);
-	unset($rounds[$tournament['event_id']][$tournament['aktuelle_runde_no']]['runde_no']);
-	unset($rounds[$tournament['event_id']][$tournament['aktuelle_runde_no']]['main_event_id']);
-	$tournament += $rounds[$tournament['event_id']][$tournament['aktuelle_runde_no']];
-	unset($rounds);
-
-	$tournament = mod_tournaments_livegames_bretter($tournament);
-	$tournament['last_update'] = substr($tournament['last_update'], 11, 5);
-	
-	$page['breadcrumbs'][]['title'] = 'Livepartien';
-	$page['title'] = 'Livepartien '.$tournament['event'].' '.$tournament['year'];
-	$page['text'] = wrap_template('livegames-tournament', $tournament);
-	return $page;
-}
-
-/**
- * show links to tournaments of a series with live games
- *
- * @param array $data
- * @return array
- */
-function mod_tournaments_livegames_series($data) {
 	$rounds = mod_tournaments_livegames_rounds(array_keys($data['tournaments']));
 
 	$has_rounds = false;
