@@ -5,7 +5,7 @@
 # https://www.zugzwang.org/modules/tournaments
 #
 # @author Gustaf Mossakowski <gustaf@koenige.org>
-# @copyright Copyright © 2012, 2014-2017, 2019-2020, 2023-2025 Gustaf Mossakowski
+# @copyright Copyright © 2012, 2014-2017, 2019-2020, 2023-2026 Gustaf Mossakowski
 # @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
 #
 <h1>Übersicht der Landesverbände + Medaillenspiegel
@@ -15,13 +15,13 @@
 <table class="medals">
 <thead>
 <tr class="sortable">
-<th>Verband</th><th>%%% if setting tournaments_type_single %%%Spieler%%% else %%%Teams%%% endif %%%</th>
+<th>Verband</th><th data-sort="number">%%% if setting tournaments_type_single %%%Spieler%%% else %%%Teams%%% endif %%%</th>
 %%% if punktvergabe %%%
-<th>Gold</th><th>Silber</th><th>Bronze</th><th>4.</th><th>5.</th><th>Gesamt</th>
+<th data-sort="number">Gold</th><th data-sort="number">Silber</th><th data-sort="number">Bronze</th><th data-sort="number">4.</th><th data-sort="number">5.</th><th data-sort="number">Gesamt</th>
 %%% endif %%%
 </tr>
 </thead>
-<tbody id="laender">
+<tbody id="laender" data-sortable>
 %%% loop start %%%
 <tr class='%%% loopposition uneven "un" %%%even'><td>%%% if teams | spieler %%%<a href="%%% item identifier %%%/">%%% endif %%%
 %%% item country %%%
@@ -50,12 +50,4 @@ Punktevergabe: 1. Platz = 10 Punkte, 2. Platz = 9 Punkte, 3. Platz = 8 Punkte, 4
 </em></p>
 %%% endif %%%
 
-%%% script vxjs/src/core.js %%%
-%%% script vxjs/src/widgets/sortable.js %%%
-<script>
-	var sortTableObject = vxJS.widget.sorTable(document.getElementById('laender'), {
-		columnFormat: [null, "float"%%% if punktvergabe %%%
-, "float", "float", "float", "float", "float", "float"
-%%% endif %%%]
-	});
-</script>
+%%% script default/table-sort.js %%%

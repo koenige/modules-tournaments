@@ -17,7 +17,7 @@
 <div class="results">
 <table>
 <thead>
-<tr class="sortable"><th>Nr.</th>
+<tr class="sortable"><th data-sort="number">Nr.</th>
 <th>
 %%% switch turnierform %%%
 %%% case m-a %%%Land
@@ -26,13 +26,13 @@
 %%% case m-s %%%Schule
 %%% if country %%%<th>Land</th>%%% endif %%%
 %%% switch - %%%
-%%% if dwz_schnitt %%%<th>Ø&nbsp;DWZ</th>%%% endif %%%
+%%% if dwz_schnitt %%%<th data-sort="number">Ø&nbsp;DWZ</th>%%% endif %%%
 %%% if meldeliste %%%
 <th>Meldung</th>
 %%% endif %%%
 </tr>
 </thead>
-<tbody id="teams">
+<tbody id="teams" data-sortable>
 %%% loop teams %%%
 <tr class='%%% loopposition uneven "un" %%%even' id="%%% item team_identifier_short %%%">
 <td>%%% item setzliste_no %%%</td>
@@ -81,12 +81,4 @@
 <p>(Rot: Veranstaltungsort; blau: Teilnehmer)</p>
 </div>
 %%% endif %%%
-%%% script vxjs/src/core.js %%%
-%%% script vxjs/src/widgets/sortable.js %%%
-<script>
-	var sortTableObject = vxJS.widget.sorTable(document.getElementById('teams'), {
-		columnFormat: ["float", null, null, %%% if meldeliste %%%null%%% else %%%"float"
-%%% endif %%%
-]
-	});
-</script>
+%%% script default/table-sort.js %%%

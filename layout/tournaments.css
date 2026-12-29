@@ -361,8 +361,12 @@ body table.lv tbody tr:last-child td
 
 .sortable th	{ cursor: pointer; }
 .sortable th:after	{ content: '↓'; font-size: 75%; color: #999; }
-.sortable th.vxJS_sorTable_header_desc:after
+.sortable th[aria-sort="descending"]:after
 				{ content: '↑'; }
+.sortable th[data-sort="none"]
+				{ cursor: auto; }
+.sortable th[data-sort="none"]:after
+				{ content: none; }
 .meldung		{ color: #999; font-size: 85%; text-align: right; line-height: 1.7; }
 
 /* map */

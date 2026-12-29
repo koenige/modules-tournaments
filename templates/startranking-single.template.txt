@@ -17,17 +17,17 @@
 <thead>
 <tr class="sortable">
 %%% unless meldeliste %%%
-<th>Nr.</th>
+<th data-sort="number">Nr.</th>
 %%% endif %%%
 %%% if zeige_titel %%%
 <th class="longer"><abbr title="FIDE-Titel">Tit.</abbr></th>
 %%% endif %%%
 <th class="person">Spieler</th><th class="verein">Verein</th><th>Land</th>
 %%% if zeige_dwz %%%
-<th><abbr title="Deutsche Wertungszahl">DWZ</abbr></th>
+<th data-sort="number"><abbr title="Deutsche Wertungszahl">DWZ</abbr></th>
 %%% endif %%%
 %%% if zeige_elo %%%
-<th ><abbr title="Elo-Wertungszahl des Weltschachbunds FIDE">Elo</abbr></th>
+<th data-sort="number"><abbr title="Elo-Wertungszahl des Weltschachbunds FIDE">Elo</abbr></th>
 %%% endif %%%
 %%% if qualification_col %%%
 <th>Qualifikation</th>
@@ -37,7 +37,7 @@
 %%% endif %%%
 </tr>
 </thead>
-<tbody id="spieler">
+<tbody id="spieler" data-sortable>
 %%% loop spieler %%%
 <tr class='%%% loopposition uneven "un" %%%even'%%% item setzliste_no " id='s%s'"%%%>
 %%% unless meldeliste %%%
@@ -107,15 +107,5 @@
 <p>(Rot: Veranstaltungsort; blau: Teilnehmer)</p>
 </div>
 %%% endif %%%
-%%% script vxjs/src/core.js %%%
-%%% script vxjs/src/widgets/sortable.js %%%
-<script>
-	var sortTableObject = vxJS.widget.sorTable(document.getElementById('spieler'), {
-		columnFormat: [%%% unless meldeliste %%%null, %%% endif %%%
-%%% if zeige_titel %%%null, %%% endif %%% null, null, null
-%%% if zeige_dwz %%%, "float" %%% endif %%%
-%%% if zeige_elo %%%, "float" %%% endif %%%
-%%% if meldeliste %%%, "date_de" %%% endif %%%]
-	});
-</script>
+%%% script default/table-sort.js %%%
 
